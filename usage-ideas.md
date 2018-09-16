@@ -18,7 +18,6 @@ call toop#mapShell("awk 'BEGIN { c=1 } // { print c\". \"$0; c = c+1 }'", '<lead
 "make list
 call toop#mapShell("awk '// { print \"- \"$0 }'", '<leader>ml')
 
-
 "make awesome ascii graphs
 "https://github.com/ironcamel/Graph-Easy
 call toop#mapShell('graph-easy', '<leader>mg')
@@ -33,6 +32,27 @@ endfun
 
 "fold block
 call toop#mapFunction('FoldSomething', '<leader>fo')
+```
+
+
+## Toggle quotes
+```py
+#file toggleQuote.py
+import sys
+input = sys.stdin.read()
+result = ''
+for i in input:
+        if i == '"':
+                result = result + "'"
+        elif i == "'":
+                result = result + '"'
+        else:
+                result = result + i
+print(result)
+```
+
+```vim
+call toop#mapShell("python toggleQuote.py", '<leader>tq')
 
 ```
 
